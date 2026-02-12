@@ -1,13 +1,13 @@
 ---
 name: gather-notes
-description: Gathers Notes created or modified in the last 2 working days, reads their content, and extracts TODOs, decisions, project references, and ideas. Use when you need to collect recent Notes activity for analysis.
+description: Gathers Notes created or modified in the last 3 working days, reads their content, and extracts TODOs, decisions, project references, and ideas. Use when you need to collect recent Notes activity for analysis.
 ---
 
 # gather-notes
 
 ## Overview
 
-Collects Notes modified in the last 2 working days, reads their full content, and returns a structured summary with extracted items via Notes MCP.
+Collects Notes modified in the last 3 working days, reads their full content, and returns a structured summary with extracted items via Notes MCP.
 
 ## Instructions
 
@@ -15,7 +15,7 @@ Follow these steps exactly:
 
 1. Use the `list_notes` tool to get all available notes (limit: 50).
 
-2. Parse the `modification_date` from results. Filter to notes modified within the last 2 working days from today.
+2. Parse the `modification_date` from results. Filter to notes modified within the last 3 working days from today.
 
 3. For each recent note (up to 20), use `get_note_content` to retrieve its full content. Launch these calls in parallel where possible.
 
@@ -31,7 +31,7 @@ Follow these steps exactly:
 Return the results in this exact structure:
 
 ```
-## Notes Data (Last 2 Working Days)
+## Notes Data (Last 3 Working Days)
 
 ### Notes Modified Recently
 For each note:
@@ -48,3 +48,7 @@ For each note:
 ```
 
 If a note cannot be read, log the error and continue with others.
+
+## Additional Resources
+
+- For a standalone bash script that fetches Apple Notes via osascript, see [scripts/get-recent-notes.sh](scripts/get-recent-notes.sh). Run with `bash scripts/get-recent-notes.sh [days]` from the skill directory.

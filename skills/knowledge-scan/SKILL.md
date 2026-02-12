@@ -21,25 +21,25 @@ Launch three data-gathering tasks **simultaneously** using the Task tool with `s
 
 **Task A — Gather Slack**
 Prompt the subagent with:
-> Follow the gather-slack skill instructions: search Slack for messages from the last 7 days using `slack_search_public_and_private`. Run these searches in parallel:
-> - Search A: `from:<@U03RV7NAG> after:{7_days_ago}` (sort: timestamp, desc, limit: 20)
-> - Search B: `to:me after:{7_days_ago}` (sort: timestamp, desc, limit: 20)
-> - Search C: `TODO after:{7_days_ago}` (sort: timestamp, desc, limit: 10)
-> - Search D: `decision after:{7_days_ago}` (sort: timestamp, desc, limit: 10)
-> - Search E: `is:saved after:{7_days_ago}` (sort: timestamp, desc, limit: 10)
+> Follow the gather-slack skill instructions: search Slack for messages from the last 3 working days using `slack_search_public_and_private`. Run these searches in parallel:
+> - Search A: `from:<@U03RV7NAG> after:{3_working_days_ago}` (sort: timestamp, desc, limit: 20)
+> - Search B: `to:me after:{3_working_days_ago}` (sort: timestamp, desc, limit: 20)
+> - Search C: `TODO after:{3_working_days_ago}` (sort: timestamp, desc, limit: 10)
+> - Search D: `decision after:{3_working_days_ago}` (sort: timestamp, desc, limit: 10)
+> - Search E: `is:saved after:{3_working_days_ago}` (sort: timestamp, desc, limit: 10)
 >
 > For the 5 most relevant threaded messages, use `slack_read_thread` to get full context. Deduplicate across searches.
 >
 > Return results in this structure:
-> ## Slack Data (Last 7 Days)
+> ## Slack Data (Last 3 Working Days)
 > ### Messages I Sent / Messages To Me / TODOs/Action Items Found / Decisions Referenced / Saved Items / Key Thread Contexts
 
 **Task B — Gather Notes**
 Prompt the subagent with:
-> Follow the gather-notes skill instructions: use `list_notes` (limit: 50), filter to notes modified in the last 7 days, then use `get_note_content` for each (up to 20, in parallel). Extract TODOs, decisions, project references, meeting notes, ideas.
+> Follow the gather-notes skill instructions: use `list_notes` (limit: 50), filter to notes modified in the last 3 working days, then use `get_note_content` for each (up to 20, in parallel). Extract TODOs, decisions, project references, meeting notes, ideas.
 >
 > Return results in this structure:
-> ## Apple Notes Data (Last 7 Days)
+> ## Apple Notes Data (Last 3 Working Days)
 > ### Notes Modified Recently / Extracted Items (TODOs, Decisions, Ideas, Meeting notes)
 
 **Task C — Gather Tasks**
