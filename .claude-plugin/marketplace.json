@@ -1,0 +1,25 @@
+{
+  "name": "knowledge-scan-marketplace",
+  "owner": {
+    "name": "ajagesser"
+  },
+  "metadata": {
+    "description": "Weekly knowledge scanner that integrates Slack, Apple Notes, and Google Tasks for automated analysis and reporting."
+  },
+  "plugins": [
+    {
+      "name": "knowledge-scan",
+      "source": {
+        "source": "github",
+        "repo": "ajagesser/knowledge-scan"
+      },
+      "description": "Weekly knowledge scanner that gathers Slack, Apple Notes, and Google Tasks data, then runs extraction, connections, and TODO sync analysis to produce an integrated report.",
+      "version": "1.0.0",
+      "author": {
+        "name": "ajagesser"
+      },
+      "category": "productivity",
+      "tags": ["slack", "notes", "tasks", "knowledge-management", "weekly-review"]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "knowledge-scan",
+  "description": "Weekly knowledge scanner that gathers Slack, Apple Notes, and Google Tasks data, then runs extraction, connections, and TODO sync analysis to produce an integrated report.",
+  "version": "1.0.0",
+  "author": {
+    "name": "ajagesser"
+  }
+}
